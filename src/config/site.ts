@@ -45,10 +45,10 @@ export const hosts = [
     bio: [
       'Bre Irish co-hosts Housing Voices, where she digs into the policy behind the headlines: who wrote it, how it is funded, and whether it actually reaches the people it was meant to help.',
       'Bre spent more than eight years with U.S. Senator Ron Wyden. She started as an intern in his Eugene office, served as a staff assistant, worked as a legislative aide on Capitol Hill, and returned to Oregon as a field representative from 2023 to 2025. Along the way she covered education policy through the pandemic and worked directly with constituents and local leaders on how federal programs land on the ground.',
+      'Raised in southern Oregon, Bre knows housing insecurity firsthand: her own family went through it in 2008. She has continued her civic work in the mid-valley on renter protections and data privacy, and in 2026 she was a candidate for Corvallis City Council, Ward 1.',
       'On Housing Voices, Bre is the one who can ask a legislator about the fine print, translate a funding formula for listeners, and connect a local story to the state and federal policy behind it.',
     ],
-    // Left out until Bre decides: her Corvallis City Council run, the 2008 housing story, current job title.
-    open: 'Bre to confirm: mention of her council run, her 2008 housing story, and her current job title are left out for now.',
+    // Council run and 2008 story approved by Ed (Dec 12 2026). Current job title unknown, so none is listed.
   },
   {
     name: 'Marty Fulford',
@@ -57,10 +57,10 @@ export const hosts = [
     bio: [
       'Marty Fulford co-hosts Housing Voices, where she asks the practical questions: what a policy means for a family trying to buy a first home, a renter facing a rent increase, or a neighbor without a home at all.',
       'She is the principal broker and owner of Fulhouse Realty, LLC, a Corvallis brokerage serving Benton and Linn counties, and has lived and worked in the region for more than 20 years.',
-      'Marty serves on the Board of Directors of Corvallis Housing First, where she helped guide the real estate decisions behind Third Street Commons. That work earned her the organization’s 2026 Housing Hero Award. She is also president of the Corvallis Business Network and a Leadership Corvallis alum.',
+      'Marty serves on the Board of Directors of Corvallis Housing First, where she helped guide the real estate decisions behind Third Street Commons. That work earned her the organization’s 2026 Housing Hero Award. She also serves on the board of Vina Moses, is president of the Corvallis Business Network, and is a Leadership Corvallis alum.',
+      'Her commitment traces back to childhood years in Turkey, where she saw poverty up close. As she puts it, helping people find shelter is a natural extension of helping them find a home.',
     ],
-    // Left out until Marty confirms: Vina Moses board seat, the Turkey reference.
-    open: 'Marty to confirm: her Vina Moses board seat and the line about her childhood years abroad are left out for now.',
+    // Vina Moses and Turkey line approved by Ed (Dec 12 2026).
   },
 ];
 
