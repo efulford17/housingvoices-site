@@ -1,0 +1,31 @@
+---
+// Public service & civic impact block (Home + About). Facts come from the show itself; no invented metrics.
+import { getEpisodes } from '../lib/episodes';
+interface Props { heading?: string }
+const { heading = 'A public service for Oregon housing' } = Astro.props;
+const eps = await getEpisodes();
+const hours = Math.round(eps.reduce((n, e) => n + parseInt(e.duration), 0) / 60);
+const facts = [
+  { n: String(eps.length), l: 'free episodes, every one with show notes' },
+  { n: '23', l: 'Season 1 guests: legislators, mayors, builders, shelter and school leaders' },
+  { n: `${hours}+`, l: 'hours of conversation, with transcripts' },
+  { n: '8', l: 'housing “buckets,” from Legislative & Finance to People with Disabilities' },
+];
+const steps = [
+  { t: 'Look up the bills', d: 'Find housing bills and their sponsors on OLIS, the Oregon Legislature’s bill site.', href: 'https://olis.oregonlegislature.gov', a: 'Open OLIS' },
+  { t: 'Contact your legislators', d: 'Email or call. Legislators often read their own email, and short, personal notes get noticed.', href: 'https://www.oregonlegislature.gov/FindYourLegislator/leg-districts.html', a: 'Find your legislators' },
+  { t: 'Show up locally', d: 'Go to district coffees, city council and planning commission meetings, where housing decisions get made.', href: '', a: '' },
+  { t: 'Share an episode', d: 'Send one conversation to someone who votes, builds, rents or serves on a board.', href: '/episodes', a: 'Browse episodes' },
+];
+---
+<section class="band impact">
+  <div class="wrap">
+    <h2>{heading}</h2>
+    <p class="lede2">Housing Voices is free to everyone. It puts the people who make housing decisions in front of the people those decisions affect, explains how the system works, and asks every listener to take one action.</p>
+    <div class="facts">{facts.map((f) => <div><b>{f.n}</b><span>{f.l}</span></div>)}</div>
+    <h3 style="margin-top:34px">How to be heard on housing</h3>
+    <ol class="steps">
+      {steps.map((s) => <li><b>{s.t}</b><span>{s.d}</span>{s.href && <a href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{s.a}</a>}</li>)}
+    </ol>
+  </div>
+</section>

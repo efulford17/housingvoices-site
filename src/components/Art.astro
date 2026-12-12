@@ -1,0 +1,16 @@
+---
+import { PREVIEW } from '../lib/env';
+import type { Episode } from '../lib/episodes';
+interface Props { ep: Episode; big?: boolean; eager?: boolean }
+const { ep, big = false, eager = false } = Astro.props;
+const guest = ep.guests.map((g) => g.name).join(' & ');
+---
+{PREVIEW || !ep.youtubeId ? (
+  <div class:list={['tile', { big }]} role="img" aria-label={`${ep.code} artwork`}>
+    <span class="code">{ep.code}</span>
+    <span class="g">{guest || ep.title}</span>
+    <img class="m" src="/images/logo-mark.png" alt="" width="58" height="48" />
+  </div>
+) : (
+  <img class="art" src={`https://i.ytimg.com/vi/${ep.youtubeId}/hqdefault.jpg`} alt={`${ep.code}: ${ep.title}`} width="480" height="270" loading={eager ? 'eager' : 'lazy'} />
+)}

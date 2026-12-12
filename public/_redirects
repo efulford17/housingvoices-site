@@ -1,0 +1,6 @@
+# Old GoDaddy URLs → new pages (Cloudflare Pages)
+/who-we-are   /about     301
+/about-us     /about     301
+/podcasts     /episodes  301
+/podcast      /episodes  301
+/episodes/    /episodes  301

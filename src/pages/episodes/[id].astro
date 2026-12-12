@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+import Player from '../../components/Player.astro';
+import EpisodeCard from '../../components/EpisodeCard.astro';
+import ListenButtons from '../../components/ListenButtons.astro';
+import { site } from '../../config/site';
+import { PREVIEW } from '../../lib/env';
+import { getEpisodes, formatDate, type Episode } from '../../lib/episodes';
+
+export async function getStaticPaths() {
+  const eps = await getEpisodes();
+  const paths: any[] = eps.map((ep) => ({ params: { id: ep.id }, props: { ep } }));
+  // /episodes/hv21 → first part, so the bare episode number always works
+  const bases = new Set(eps.filter((e) => e.part).map((e) => e.base));
+  for (const b of bases) {
+    const first = eps.filter((e) => e.base === b).sort((x, y) => (x.part ?? 0) - (y.part ?? 0))[0];
+    paths.push({ params: { id: b }, props: { redirect: first.id } });
+  }
+  return paths;
+}
+const { ep, redirect } = Astro.props as { ep?: Episode; redirect?: string };
+if (redirect) return Astro.redirect(`/episodes/${redirect}`);
+const all = await getEpisodes();
+const e = ep!;
+const parts = all.filter((x) => x.base === e.base && x.part).sort((a, b) => (a.part ?? 0) - (b.part ?? 0));
+const i = all.indexOf(e);
+const newer = all[i - 1];
+const older = all[i + 1];
+let related = e.related.map((id) => all.find((x) => x.id === id)).filter(Boolean) as Episode[];
+if (!related.length) related = all.filter((x) => x.base !== e.base && x.guests.some((g) => e.guests.some((h) => h.org && h.org === g.org))).slice(0, 3);
+if (!related.length) related = all.filter((x) => x.base !== e.base).slice(0, 3);
+const featured = e.id === site.featuredEpisode;
+const pageUrl = `${site.url}/episodes/${e.id}`;
+const guests = e.guests.map((g) => g.name).join(' & ');
+const desc = (e.summary[0] ?? '').slice(0, 300);
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'PodcastEpisode', name: e.title, episodeNumber: e.number ?? undefined,
+  datePublished: e.date, url: pageUrl, description: desc,
+  partOfSeries: { '@type': 'PodcastSeries', name: site.name, url: site.url },
+  associatedMedia: e.audio ? { '@type': 'MediaObject', contentUrl: e.audio } : undefined,
+};
+---
+<Base title={`${e.title} (${e.code})`} description={desc} image={e.youtubeId ? `https://i.ytimg.com/vi/${e.youtubeId}/maxresdefault.jpg` : undefined} jsonld={jsonld}>
+  <section class="ephead">
+    <div class="wrap">
+      <p class="meta">{featured && <strong style="color:#ffb7a6">Featured episode · </strong>}{e.code} · Season {e.season} · {formatDate(e.date)} · {e.duration}</p>
+      <h1>{e.title}</h1>
+      {guests && <p style="font-size:18px;color:#dceef4">with {e.guests.map((g) => `${g.name}${g.org ? `, ${g.org}` : ''}`).join(' and ')}</p>}
+      {parts.length > 1 && (
+        <nav class="parts" aria-label="Parts of this episode">
+          {parts.map((p) => <a href={`/episodes/${p.id}`} aria-current={p.id === e.id ? 'page' : undefined}>Part {p.part}</a>)}
+        </nav>
+      )}
+    </div>
+  </section>
+
+  <div class="wrap epgrid">
+    <div>
+      <Player ep={e} poster={featured && PREVIEW ? e.guestPhoto : undefined} />
+      <h2 style="margin-top:32px">About this episode</h2>
+      {e.summary.map((p) => <p>{p}</p>)}
+
+      {e.takeaways.length > 0 && (<>
+        <h2>Key takeaways</h2>
+        <ol class="takeaways">{e.takeaways.map((t) => <li>{t}</li>)}</ol>
+      </>)}
+
+      {e.transcript ? (
+        <details class="tx" id="transcript">
+          <summary>Full transcript</summary>
+          <input type="search" placeholder="Search the transcript" aria-label="Search the transcript" />
+          <p class="meta">Machine-generated transcript; names and terms may be misspelled.</p>
+          <div class="text">{e.transcript}</div>
+        </details>
+      ) : e.transcriptUrl && (
+        <p><a href={e.transcriptUrl} target="_blank" rel="noopener">Read the transcript (captions file)</a></p>
+      )}
+
+      <div class="share">
+        <strong>Share:</strong>
+        <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`} target="_blank" rel="noopener">Facebook</a>
+        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={`https://bsky.app/intent/compose?text=${encodeURIComponent(`${e.title} ${pageUrl}`)}`} target="_blank" rel="noopener">Bluesky</a>
+        <button type="button" class="copy" data-url={pageUrl} style="font:inherit;border:0;background:none;color:var(--navy);text-decoration:underline;cursor:pointer;padding:0">Copy link</button>
+      </div>
+    </div>
+
+    <aside>
+      {e.guests.length > 0 && (
+        <div class="guestcard">
+          {e.guestPhoto && !(featured && PREVIEW) && <img src={e.guestPhoto} alt={e.guests[0].name} width="1200" height="675" loading="lazy" />}
+          <h3>{e.guests.length > 1 ? 'Guests' : 'Guest'}</h3>
+          {e.guests.map((g) => <p style="margin:0 0 .6em"><b>{g.name}</b>{g.title && `, ${g.title}`}{g.org && <><br /><span class="meta">{g.org}</span></>}</p>)}
+          {e.guestBio && <p style="font-size:15px">{e.guestBio}</p>}
+          {PREVIEW && e.guestBioDraft && <div class="note">Draft guest bio written from the show notes. Jamie’s bio file is empty, so this needs a check before launch.</div>}
+        </div>
+      )}
+      <h3 style="margin-top:24px">Listen anywhere</h3>
+      <ListenButtons />
+    </aside>
+  </div>
+
+  {related.length > 0 && (
+    <section class="band alt">
+      <div class="wrap">
+        <h2>More on this topic</h2>
+        <div class="grid">{related.slice(0, 3).map((r) => <EpisodeCard ep={r} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <div class="wrap pn">
+    {older ? <a href={`/episodes/${older.id}`}>← {older.code}: {older.title}</a> : <span />}
+    {newer ? <a href={`/episodes/${newer.id}`} style="text-align:right">{newer.code}: {newer.title} →</a> : <span />}
+  </div>
+
+  <script>
+    const tx = document.querySelector('.tx');
+    if (tx) {
+      const box = tx.querySelector('.text') as HTMLElement;
+      const raw = box.textContent ?? '';
+      const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]!));
+      (tx.querySelector('input') as HTMLInputElement).addEventListener('input', (ev) => {
+        const q = (ev.target as HTMLInputElement).value.trim();
+        if (q.length < 3) { box.textContent = raw; return; }
+        const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+        box.innerHTML = esc(raw).replace(re, (m) => `<mark>${m}</mark>`);
+        box.querySelector('mark')?.scrollIntoView({ block: 'center' });
+      });
+    }
+    document.querySelectorAll<HTMLButtonElement>('.copy').forEach((b) => b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.url ?? ''); b.textContent = 'Link copied'; } catch { b.textContent = b.dataset.url ?? ''; }
+    }));
+  </script>
+</Base>

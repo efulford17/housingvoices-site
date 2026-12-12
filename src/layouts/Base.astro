@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import { site } from '../config/site';
+import { PREVIEW } from '../lib/env';
+interface Props { title?: string; description?: string; image?: string; jsonld?: object }
+const { title, description = site.description, image = '/images/logo-square.jpg', jsonld } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: Oregon housing podcast with Bre Irish and Marty Fulford`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = image.startsWith('http') ? image : new URL(image, site.url).href;
+const path = Astro.url.pathname;
+const nav = [['/', 'Home'], ['/episodes', 'Episodes'], ['/about', 'About'], ['/listen', 'Listen']];
+const cur = (h: string) => (h === '/' ? path === '/' || path === '/index.html' : path.startsWith(h));
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  {PREVIEW && <meta name="claude:search" content="Preview of the rebuilt Housing Voices podcast website: home page with latest episode, featured wildfire episode, episode archive with search, host bios and listen links. Navy and red-orange civic design." />}
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/images/logo-mark.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="Housing Voices podcast feed" href={site.listen.rss} />
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {PREVIEW && <div class="previewbar">Preview build. Videos and audio open on YouTube and Castos here; the live site plays them in the page.</div>}
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/images/logo-mark.png" alt="" width="44" height="36" />Housing Voices</a>
+      <nav class="nav" aria-label="Main">
+        {nav.map(([h, l]) => <a href={h} aria-current={cur(h) ? 'page' : undefined}>{l}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer>
+    <div class="wrap">
+      <div>
+        <h3>Housing Voices</h3>
+        <p>A weekly Oregon housing podcast hosted by Bre Irish and Marty Fulford. New episodes {site.releaseDay}.</p>
+      </div>
+      <div>
+        <h3>Listen</h3>
+        <ul>
+          <li><a href={site.listen.youtube}>YouTube</a></li>
+          <li><a href={site.listen.apple}>Apple Podcasts</a></li>
+          {site.listen.spotify && <li><a href={site.listen.spotify}>Spotify</a></li>}
+          <li><a href={site.listen.rss}>RSS feed</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Follow</h3>
+        <ul>
+          <li><a href={site.social.youtube}>YouTube @housingvoices</a></li>
+          <li><a href={site.social.instagram}>Instagram @housingvoices</a></li>
+          <li><a href={site.social.tiktok}>TikTok @housingvoices</a></li>
+          <li><a href={site.social.facebook}>Facebook</a></li>
+        </ul>
+      </div>
+      <div class="fine">© {new Date().getFullYear()} Housing Voices LLC · Music by Adrian Kriz and Karen DeWolfe</div>
+    </div>
+  </footer>
+</body>
+</html>

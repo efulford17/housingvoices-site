@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import EpisodeCard from '../../components/EpisodeCard.astro';
+import { getEpisodes } from '../../lib/episodes';
+const eps = await getEpisodes();
+const seasons = [...new Set(eps.map((e) => e.season))].sort();
+---
+<Base title="All episodes" description={`All ${eps.length} episodes of Housing Voices, the Oregon housing podcast hosted by Bre Irish and Marty Fulford.`}>
+  <section class="band">
+    <div class="wrap">
+      <h1>All episodes</h1>
+      <p class="meta">{eps.length} episodes, newest first. Multi-part conversations are listed as P1 and P2.</p>
+      <div class="filters" role="group" aria-label="Filter episodes">
+        <button type="button" data-s="all" aria-pressed="true">All</button>
+        {seasons.map((s) => <button type="button" data-s={String(s)} aria-pressed="false">Season {s}</button>)}
+        <input type="search" id="q" placeholder="Search by guest or topic" aria-label="Search episodes" />
+      </div>
+      <div class="grid" id="list">{eps.map((ep) => <EpisodeCard ep={ep} />)}</div>
+      <p id="none" hidden>No episodes match that search.</p>
+    </div>
+  </section>
+  <script>
+    const cards = [...document.querySelectorAll<HTMLElement>('#list .card')];
+    const btns = [...document.querySelectorAll<HTMLButtonElement>('.filters button')];
+    const q = document.getElementById('q') as HTMLInputElement;
+    let season = 'all';
+    const apply = () => {
+      const t = q.value.trim().toLowerCase();
+      let n = 0;
+      for (const c of cards) {
+        const ok = (season === 'all' || c.dataset.season === season) && (!t || (c.dataset.text ?? '').includes(t));
+        c.hidden = !ok; if (ok) n++;
+      }
+      (document.getElementById('none') as HTMLElement).hidden = n > 0;
+    };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      season = b.dataset.s ?? 'all';
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      apply();
+    }));
+    q.addEventListener('input', apply);
+  </script>
+</Base>

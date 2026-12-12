@@ -1,0 +1,13 @@
+---
+import { site } from '../config/site';
+import { PREVIEW } from '../lib/env';
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
+const l = site.listen;
+---
+<div class="btns">
+  <a class="btn primary" href={l.youtube} target="_blank" rel="noopener">YouTube</a>
+  <a class:list={['btn', light ? 'light' : 'ghost']} href={l.apple} target="_blank" rel="noopener">Apple Podcasts</a>
+  {l.spotify ? <a class:list={['btn', light ? 'light' : 'ghost']} href={l.spotify} target="_blank" rel="noopener">Spotify</a>
+    : PREVIEW && <span class="todo">Spotify link needed</span>}
+</div>

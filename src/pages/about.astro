@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import { hosts, founder, team, founding, buckets } from '../config/site';
+import { PREVIEW } from '../lib/env';
+import Impact from '../components/Impact.astro';
+---
+<Base title="About the show" description="Housing Voices is a weekly Oregon housing podcast hosted by Bre Irish and Marty Fulford, founded and produced by Ed Fulford.">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">About Housing Voices</div>
+        <h1>Honest conversations about housing in Oregon</h1>
+        <p class="lede">Housing Voices helps Oregonians first. We pull in the experts, from builders and mayors to shelter directors and legislators, and challenge our community to get informed and take action toward solutions.</p>
+      </div>
+      <img src="/images/studio.jpg" alt="The Housing Voices recording setup with both hosts at the table" width="1200" height="900" style="border-radius:14px" />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Your hosts</h2>
+      <div class="people">
+        {hosts.map((h) => (
+          <article class="person">
+            <img src={h.photo} alt={h.name} width="600" height="750" loading="lazy" />
+            <h3 style="font-size:24px;margin:0">{h.name}</h3>
+            <div class="role">{h.role}</div>
+            {h.bio.map((p) => <p>{p}</p>)}
+            {PREVIEW && h.open && <div class="note">{h.open}</div>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap two">
+      <img src={founder.photo} alt={founder.name} width="600" height="752" loading="lazy" style="max-width:360px" />
+      <div>
+        <h2>{founder.name}</h2>
+        <div class="role">{founder.role}</div>
+        {founder.bio.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <h2>How the show works</h2>
+        <p>Housing Voices grew out of a regional housing subcommittee that interviewed more than 50 community leaders across Oregon. Those conversations showed how connected the pieces are, so the show treats housing as one ecosystem.</p>
+        <p><b>Season 1, “Housing Foundations,”</b> walked through eight housing buckets with 23 guests:</p>
+        <ol class="buckets">{buckets.map((b) => <li>{b}</li>)}</ol>
+        <p><b>Season 2</b> follows the housing bills in Oregon’s 2027 long legislative session, with the people sponsoring them. Each conversation runs in two parts.</p>
+        <p>New episodes post on Tuesdays, followed by short clips through the week.</p>
+      </div>
+      <img src="/images/team.jpg" alt="Kat Fulford, Bre Irish, Marty Fulford and Ed Fulford" width="1200" height="1080" loading="lazy" />
+    </div>
+  </section>
+
+  <Impact heading="Why we do this" />
+
+  <section class="band alt">
+    <div class="wrap">
+      <h2>Team and credits</h2>
+      <ul class="credits">
+        {hosts.map((h) => <li><b>{h.name}</b>{h.role}</li>)}
+        {team.map((t) => <li><b>{t.name}</b>{t.role}</li>)}
+      </ul>
+      <h3 style="margin-top:28px">With thanks</h3>
+      <ul class="credits">
+        {founding.map((t) => <li><b>{t.name}</b>{t.role}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

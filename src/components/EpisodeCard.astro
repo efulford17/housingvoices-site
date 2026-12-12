@@ -1,0 +1,15 @@
+---
+import Art from './Art.astro';
+import { formatDate, type Episode } from '../lib/episodes';
+interface Props { ep: Episode }
+const { ep } = Astro.props;
+const guests = ep.guests.map((g) => g.name).join(', ');
+---
+<a class="card" href={`/episodes/${ep.id}`} data-season={ep.season} data-text={`${ep.code} ${ep.title} ${guests}`.toLowerCase()}>
+  <Art ep={ep} />
+  <div class="body">
+    <div class="meta">{ep.code} · {formatDate(ep.date)} · {ep.duration}</div>
+    <h3>{ep.title}</h3>
+    {guests && <div class="who">with {guests}</div>}
+  </div>
+</a>

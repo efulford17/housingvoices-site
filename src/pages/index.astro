@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Player from '../components/Player.astro';
+import EpisodeCard from '../components/EpisodeCard.astro';
+import ListenButtons from '../components/ListenButtons.astro';
+import Impact from '../components/Impact.astro';
+import { site } from '../config/site';
+import { getEpisodes, getShorts, formatDate } from '../lib/episodes';
+const eps = await getEpisodes();
+const shorts = (await getShorts()).slice(0, 12);
+const latest = eps[0];
+const featured = eps.find((e) => e.id === site.featuredEpisode);
+const recent = eps.filter((e) => e !== latest && e !== featured).slice(0, 6);
+const seen = new Map<string, string>();
+for (const e of [...eps].reverse()) for (const g of e.guests) if (!seen.has(g.name)) seen.set(g.name, e.id);
+const guests = [...seen].map(([name, id]) => ({ name, id, org: eps.find((e) => e.id === id)?.guests.find((g) => g.name === name)?.org }));
+const jsonld = { '@context': 'https://schema.org', '@type': 'PodcastSeries', name: site.name, description: site.description, url: site.url, webFeed: site.listen.rss, image: `${site.url}/images/logo-square.jpg` };
+---
+<Base jsonld={jsonld}>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Weekly Oregon housing podcast · New episodes {site.releaseDay}</div>
+        <h1>{site.tagline}</h1>
+        <p class="lede">Co-hosts Bre Irish and Marty Fulford talk with the builders, mayors, legislators, advocates and neighbors working on Oregon’s housing crisis, and what you can do about it.</p>
+        <ListenButtons light />
+      </div>
+      <div class="pcol">
+        <Player ep={latest} />
+        <p class="meta" style="color:#cfe8f0;margin-top:10px">Latest: <a style="color:#fff" href={`/episodes/${latest.id}`}>{latest.code} · {latest.title}</a> · {formatDate(latest.date)}</p>
+      </div>
+    </div>
+  </section>
+
+  {featured && (
+    <section class="band featured">
+      <div class="wrap">
+        <img src={featured.guestPhoto || '/images/hosts.jpg'} alt={featured.guests[0]?.name ?? ''} width="1200" height="675" />
+        <div>
+          <div class="eyebrow">{site.featuredLabel} · {featured.code}</div>
+          <h2>{featured.title}</h2>
+          <p>{featured.summary[0]}</p>
+          <div class="btns"><a class="btn light" href={`/episodes/${featured.id}`}>Watch the episode</a></div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Impact />
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><h2>Recent episodes</h2><a class="btn ghost" href="/episodes">All {eps.length} episodes</a></div>
+      <div class="grid">{recent.map((ep) => <EpisodeCard ep={ep} />)}</div>
+    </div>
+  </section>
+
+  {shorts.length > 0 && (
+    <section class="band alt">
+      <div class="wrap">
+        <div class="head"><h2>Shorts</h2><a class="btn ghost" href={`${site.social.youtube}/shorts`} target="_blank" rel="noopener">More on YouTube</a></div>
+        <div class="strip">
+          {shorts.map((s) => <a class="short" href={`https://www.youtube.com/shorts/${s.id}`} target="_blank" rel="noopener"><span class="s">Short · {formatDate(s.date)}</span><span>{s.title}</span></a>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <h2>Why Housing Voices</h2>
+        <p>Housing Voices helps Oregonians first. We bring in the people who build, fund, plan and fight for housing, and we challenge listeners to get informed and take action toward solutions. The show is Oregon-focused, but housing is a national and global issue.</p>
+        <p>Season 1, “Housing Foundations,” covered eight housing buckets across 23 guests. Season 2 follows the housing bills in Oregon’s 2027 legislative session.</p>
+        <a class="btn primary" href="/about">About the show</a>
+      </div>
+      <img src="/images/hosts.jpg" alt="Bre Irish and Marty Fulford recording Housing Voices" width="1400" height="788" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <h2>Guests</h2>
+      <ul class="guests">
+        {guests.map((g) => <li><a href={`/episodes/${g.id}`}>{g.name}{g.org && <span> · {g.org}</span>}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

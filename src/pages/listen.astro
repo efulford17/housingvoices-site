@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+import { PREVIEW } from '../lib/env';
+const l = site.listen;
+const list = [
+  { name: 'YouTube', href: l.youtube, note: 'Full video episodes and shorts' },
+  { name: 'Apple Podcasts', href: l.apple, note: 'Follow on iPhone, iPad and Mac' },
+  { name: 'Spotify', href: l.spotify, note: 'Follow on Spotify' },
+  { name: 'Castos', href: l.castos, note: 'Our podcast host, with show notes' },
+  { name: 'RSS feed', href: l.rss, note: 'Paste into any podcast app' },
+];
+---
+<Base title="Listen and subscribe" description="Watch or listen to Housing Voices on YouTube, Apple Podcasts, Spotify, or any podcast app.">
+  <section class="band">
+    <div class="wrap">
+      <h1>Listen and subscribe</h1>
+      <p class="meta">New episodes every {site.releaseDay}. Follow wherever you listen.</p>
+      <div class="platforms" style="margin-top:20px">
+        {list.map((p) => p.href ? (
+          <a class="platform" href={p.href} target="_blank" rel="noopener"><b>{p.name}</b><span>{p.note}</span></a>
+        ) : PREVIEW && (
+          <div class="platform missing"><b>{p.name}</b><span>Link needed before launch</span></div>
+        ))}
+      </div>
+      <h2 style="margin-top:44px">Follow the show</h2>
+      <div class="btns">
+        <a class="btn ghost" href={site.social.instagram}>Instagram</a>
+        <a class="btn ghost" href={site.social.tiktok}>TikTok</a>
+        <a class="btn ghost" href={site.social.facebook}>Facebook</a>
+        <a class="btn ghost" href={site.social.youtube}>YouTube</a>
+      </div>
+    </div>
+  </section>
+</Base>
