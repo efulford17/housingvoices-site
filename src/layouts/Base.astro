@@ -55,7 +55,7 @@ const cur = (h: string) => (h === '/' ? path === '/' || path === '/index.html' :
           <li><a href={site.listen.youtube} target="_blank" rel="noopener">YouTube</a></li>
           <li><a href={site.listen.apple} target="_blank" rel="noopener">Apple Podcasts</a></li>
           {site.listen.spotify && <li><a href={site.listen.spotify} target="_blank" rel="noopener">Spotify</a></li>}
-          <li><a href="/listen">More ways to listen</a></li>
+          <li><a href={site.listen.rss} target="_blank" rel="noopener">RSS feed</a></li>
         </ul>
       </div>
       <div>

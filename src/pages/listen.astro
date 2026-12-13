@@ -22,10 +22,6 @@ const list = [
           <div class="platform missing"><b>{p.name}</b><span>Link needed before launch</span></div>
         ))}
       </div>
-      <div class="rss">
-        <button type="button" class="btn ghost" id="copyrss" data-url={l.rss}>Copy RSS link</button>
-        <span class="meta">For other podcast apps: paste this link into the app’s “add by URL” option.</span>
-      </div>
       <h2 style="margin-top:44px">Follow the show</h2>
       <div class="btns">
         <a class="btn ghost" href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>
@@ -35,12 +31,4 @@ const list = [
       </div>
     </div>
   </section>
-  <script>
-    const b = document.getElementById('copyrss') as HTMLButtonElement;
-    b?.addEventListener('click', async () => {
-      const u = b.dataset.url ?? '';
-      try { await navigator.clipboard.writeText(u); b.textContent = 'RSS link copied'; }
-      catch { b.textContent = u; }
-    });
-  </script>
 </Base>
