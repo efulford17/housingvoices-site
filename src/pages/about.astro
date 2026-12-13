@@ -4,7 +4,7 @@ import { hosts, founder, team, founding, buckets } from '../config/site';
 import { PREVIEW } from '../lib/env';
 import Impact from '../components/Impact.astro';
 ---
-<Base title="About the show" description="Housing Voices is a weekly Oregon housing podcast hosted by Bre Irish and Marty Fulford, founded and produced by Ed Fulford.">
+<Base title="About the show" description="Housing Voices is a weekly Oregon housing podcast hosted by Bre Irish and Marty Fulford, produced by Ed Fulford.">
   <section class="hero">
     <div class="wrap">
       <div>
@@ -64,7 +64,6 @@ import Impact from '../components/Impact.astro';
     <div class="wrap">
       <h2>Team and credits</h2>
       <ul class="credits">
-        {hosts.map((h) => <li><b>{h.name}</b>{h.role}</li>)}
         {team.map((t) => <li><b>{t.name}</b>{t.role}</li>)}
       </ul>
       <h3 style="margin-top:28px">With thanks</h3>

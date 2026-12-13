@@ -158,3 +158,4 @@ footer .fine{grid-column:1/-1;border-top:1px solid #3d6676;padding-top:16px;font
 .buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;padding:0;margin:0 0 1em;list-style:none;counter-reset:b}
 .buckets li{counter-increment:b;background:var(--sky-l);border-radius:8px;padding:8px 12px;font-weight:500;font-size:15px}
 .buckets li::before{content:counter(b) ". ";color:var(--red);font-weight:700}
+.rss{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}

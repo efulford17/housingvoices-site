@@ -66,19 +66,22 @@ export const hosts = [
 
 export const founder = {
   name: 'Ed Fulford',
-  role: 'Founder & Executive Producer',
+  role: 'Executive Producer',
   photo: '/images/ed.jpg',
   bio: [
-    'Ed Fulford founded Housing Voices and serves as its executive producer. He sets the show’s direction and keeps each conversation focused on the housing questions that matter most to Oregon communities.',
+    'Ed Fulford is the executive producer of Housing Voices. He sets the show’s direction and keeps each conversation focused on the housing questions that matter most to Oregon communities.',
     'He spent more than 40 years in technology and governance, retiring from HP Inc. as a global cybersecurity director. He is a Benton County Planning Commissioner and chairs the commission’s Regional Housing Subcommittee, whose interviews with community leaders became the seed of this show.',
   ],
 };
 
+// Team & credits tiles, in display order (Ed, Dec 13 2026).
 export const team = [
-  { name: 'Ed Fulford', role: 'Founder & Executive Producer' },
+  { name: 'Marty Fulford', role: 'Co-host' },
+  { name: 'Bre Irish', role: 'Co-host' },
   { name: 'Kat Fulford', role: 'Social Media' },
-  { name: 'Adrian Kriz', role: 'Music (all Housing Voices music)' },
-  { name: 'Karen DeWolfe', role: 'Music (all Housing Voices music)' },
+  { name: 'Ed Fulford', role: 'Executive Producer' },
+  { name: 'Karen DeWolfe', role: 'Show Music' },
+  { name: 'Adrian Kriz', role: 'Show Music' },
 ];
 
 export const founding = [
