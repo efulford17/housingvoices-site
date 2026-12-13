@@ -165,13 +165,16 @@ export async function getShorts(): Promise<Short[]> {
   if (OFFLINE) return JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/fixtures/youtube-shorts.json'), 'utf8'));
   try {
     const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${site.feeds.youtubeChannelId}`);
+    if (!res.ok) throw new Error(`YouTube feed ${res.status}`);
     const doc = new XMLParser().parse(await res.text());
-    return [].concat(doc?.feed?.entry ?? [])
+    const list = [].concat(doc?.feed?.entry ?? [])
       .map((e: any) => ({ id: e['yt:videoId'], date: String(e.published).slice(0, 10), title: String(e.title) }))
       .filter((s) => !/\|\s*HV/i.test(s.title));
+    if (!list.length) throw new Error('no shorts in feed');
+    return list;
   } catch (e) {
-    console.warn('[shorts] YouTube feed unavailable; shorts strip hidden this build.');
-    return [];
+    console.warn('[shorts] YouTube feed unavailable; using the saved shorts list.');
+    return JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/fixtures/youtube-shorts.json'), 'utf8'));
   }
 }
 

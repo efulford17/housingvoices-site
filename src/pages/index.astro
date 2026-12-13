@@ -60,7 +60,14 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'PodcastSeries', nam
       <div class="wrap">
         <div class="head"><h2>Shorts</h2><a class="btn ghost" href={`${site.social.youtube}/shorts`} target="_blank" rel="noopener">More on YouTube</a></div>
         <div class="strip">
-          {shorts.map((s) => <a class="short" href={`https://www.youtube.com/shorts/${s.id}`} target="_blank" rel="noopener"><span class="s">Short · {formatDate(s.date)}</span><span>{s.title}</span></a>)}
+          {shorts.map((s) => (
+            <a class="short" href={`https://www.youtube.com/shorts/${s.id}`} target="_blank" rel="noopener"
+              style={`background-image:linear-gradient(rgba(13,38,48,.05) 35%,rgba(13,38,48,.88)),url(https://i.ytimg.com/vi/${s.id}/oardefault.jpg),url(https://i.ytimg.com/vi/${s.id}/hqdefault.jpg)`}>
+              <span class="s">Short · {formatDate(s.date)}</span>
+              <span class="play" aria-hidden="true"></span>
+              <span class="t">{s.title}</span>
+            </a>
+          ))}
         </div>
       </div>
     </section>
