@@ -72,7 +72,7 @@ const jsonld = {
         <details class="tx" id="transcript">
           <summary>Full transcript</summary>
           <input type="search" placeholder="Search the transcript" aria-label="Search the transcript" />
-          <p class="meta">Machine-generated transcript; names and terms may be misspelled.</p>
+          <p class="meta">{e.transcriptEdited ? 'Transcript lightly edited for readability.' : 'Machine-generated transcript; names and terms may be misspelled.'}</p>
           <div class="text">{e.transcript}</div>
         </details>
       ) : e.transcriptUrl && (

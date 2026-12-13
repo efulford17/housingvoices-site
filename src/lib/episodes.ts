@@ -33,6 +33,7 @@ export interface Episode {
   related: string[];
   transcript: string;    // plain text, may be empty
   metaDescription: string; // optional hand-written search/share description
+  transcriptEdited: boolean; // transcript was cleaned up by hand
 }
 export interface Short { id: string; date: string; title: string }
 
@@ -153,6 +154,7 @@ async function build(): Promise<Episode[]> {
       related: x.related ?? [],
       transcript,
       metaDescription: x.metaDescription ?? '',
+      transcriptEdited: !!x.transcriptEdited,
     });
   }
   episodes.sort((a, b) => b.date.localeCompare(a.date));
