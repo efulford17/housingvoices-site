@@ -39,18 +39,6 @@ export const site = {
 
 export const hosts = [
   {
-    name: 'Bre Irish',
-    role: 'Co-host',
-    photo: '/images/bre.jpg',
-    bio: [
-      'Bre Irish co-hosts Housing Voices, where she digs into the policy behind the headlines: who wrote it, how it is funded, and whether it actually reaches the people it was meant to help.',
-      'Bre spent more than eight years with U.S. Senator Ron Wyden. She started as an intern in his Eugene office, served as a staff assistant, worked as a legislative aide on Capitol Hill, and returned to Oregon as a field representative from 2023 to 2025. Along the way she covered education policy through the pandemic and worked directly with constituents and local leaders on how federal programs land on the ground.',
-      'Raised in southern Oregon, Bre knows housing insecurity firsthand: her own family went through it in 2008. She has continued her civic work in the mid-valley on renter protections and data privacy, and in 2026 she was a candidate for Corvallis City Council, Ward 1.',
-      'On Housing Voices, Bre is the one who can ask a legislator about the fine print, translate a funding formula for listeners, and connect a local story to the state and federal policy behind it.',
-    ],
-    // Council run and 2008 story approved by Ed (Dec 12 2026). Current job title unknown, so none is listed.
-  },
-  {
     name: 'Marty Fulford',
     role: 'Co-host',
     photo: '/images/marty.jpg',
@@ -61,6 +49,18 @@ export const hosts = [
       'Her commitment traces back to childhood years in Turkey, where she saw poverty up close. As she puts it, helping people find shelter is a natural extension of helping them find a home.',
     ],
     // Vina Moses and Turkey line approved by Ed (Dec 12 2026).
+  },
+  {
+    name: 'Bre Irish',
+    role: 'Co-host',
+    photo: '/images/bre.jpg',
+    bio: [
+      'Bre Irish co-hosts Housing Voices, where she digs into the policy behind the headlines: who wrote it, how it is funded, and whether it actually reaches the people it was meant to help.',
+      'Bre spent more than eight years with U.S. Senator Ron Wyden. She started as an intern in his Eugene office, served as a staff assistant, worked as a legislative aide on Capitol Hill, and returned to Oregon as a field representative from 2023 to 2025. Along the way she covered education policy through the pandemic and worked directly with constituents and local leaders on how federal programs land on the ground.',
+      'Raised in southern Oregon, Bre knows housing insecurity firsthand: her own family went through it in 2008. She has continued her civic work in the mid-valley on renter protections and data privacy, and in 2026 she was a candidate for Corvallis City Council, Ward 1.',
+      'On Housing Voices, Bre is the one who can ask a legislator about the fine print, translate a funding formula for listeners, and connect a local story to the state and federal policy behind it.',
+    ],
+    // Council run and 2008 story approved by Ed (Dec 12 2026). Current job title unknown, so none is listed.
   },
 ];
 
