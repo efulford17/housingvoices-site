@@ -5,7 +5,7 @@ import EpisodeCard from '../../components/EpisodeCard.astro';
 import ListenButtons from '../../components/ListenButtons.astro';
 import { site } from '../../config/site';
 import { PREVIEW } from '../../lib/env';
-import { getEpisodes, formatDate, type Episode } from '../../lib/episodes';
+import { getEpisodes, formatDate, metaDescription, type Episode } from '../../lib/episodes';
 
 export async function getStaticPaths() {
   const eps = await getEpisodes();
@@ -32,15 +32,18 @@ if (!related.length) related = all.filter((x) => x.base !== e.base).slice(0, 3);
 const featured = e.id === site.featuredEpisode;
 const pageUrl = `${site.url}/episodes/${e.id}`;
 const guests = e.guests.map((g) => g.name).join(' & ');
-const desc = (e.summary[0] ?? '').slice(0, 300);
+const desc = e.metaDescription || metaDescription(e.summary.join(' '));
+const thumb = e.youtubeId ? `https://i.ytimg.com/vi/${e.youtubeId}/maxresdefault.jpg` : undefined;
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'PodcastEpisode', name: e.title, episodeNumber: e.number ?? undefined,
   datePublished: e.date, url: pageUrl, description: desc,
   partOfSeries: { '@type': 'PodcastSeries', name: site.name, url: site.url },
   associatedMedia: e.audio ? { '@type': 'MediaObject', contentUrl: e.audio } : undefined,
+  image: thumb,
+  actor: e.guests.length ? e.guests.map((g) => ({ '@type': 'Person', name: g.name })) : undefined,
 };
 ---
-<Base title={`${e.title} (${e.code})`} description={desc} image={e.youtubeId ? `https://i.ytimg.com/vi/${e.youtubeId}/maxresdefault.jpg` : undefined} jsonld={jsonld}>
+<Base title={`${e.title} (${e.code})`} description={desc} image={thumb} ogType="article" jsonld={jsonld}>
   <section class="ephead">
     <div class="wrap">
       <p class="meta">{featured && <strong style="color:#ffb7a6">Featured episode · </strong>}{e.code} · Season {e.season} · {formatDate(e.date)} · {e.duration}</p>
@@ -69,7 +72,7 @@ const jsonld = {
         <details class="tx" id="transcript">
           <summary>Full transcript</summary>
           <input type="search" placeholder="Search the transcript" aria-label="Search the transcript" />
-          <p class="meta">Machine-generated transcript; names and terms may be misspelled.</p>
+          <p class="meta">{e.transcriptEdited ? 'Transcript lightly edited for readability.' : 'Machine-generated transcript; names and terms may be misspelled.'}</p>
           <div class="text">{e.transcript}</div>
         </details>
       ) : e.transcriptUrl && (

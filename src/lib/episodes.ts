@@ -32,6 +32,8 @@ export interface Episode {
   guestPhoto: string;
   related: string[];
   transcript: string;    // plain text, may be empty
+  metaDescription: string; // optional hand-written search/share description
+  transcriptEdited: boolean; // transcript was cleaned up by hand
 }
 export interface Short { id: string; date: string; title: string }
 
@@ -151,6 +153,8 @@ async function build(): Promise<Episode[]> {
       guestBio: x.guestBio ?? '', guestBioDraft: !!x.guestBioDraft, guestPhoto: x.guestPhoto ?? '',
       related: x.related ?? [],
       transcript,
+      metaDescription: x.metaDescription ?? '',
+      transcriptEdited: !!x.transcriptEdited,
     });
   }
   episodes.sort((a, b) => b.date.localeCompare(a.date));
@@ -173,4 +177,18 @@ export async function getShorts(): Promise<Short[]> {
 
 export function formatDate(d: string) {
   return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+}
+
+// Search/share description: whole sentences up to at least ~120 characters; past ~240 it is
+// trimmed at a word with an ellipsis. Abbreviations like "Dr." don't end a sentence.
+export function metaDescription(text: string, min = 120, max = 240) {
+  const t = text.replace(/\s+/g, ' ').trim();
+  const parts = t.split(/(?<!\b(?:Dr|Mr|Mrs|Ms|St|Sen|Rep|Gov|Jr|Sr|vs)\.)(?<=[.!?])\s+/);
+  let out = '';
+  for (const p of parts) {
+    if (out.length >= min) break;
+    out = out ? `${out} ${p}` : p;
+  }
+  if (out.length > max) out = out.slice(0, max).replace(/\s+\S*$/, '') + '…';
+  return out;
 }

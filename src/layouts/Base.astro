@@ -2,8 +2,8 @@
 import '../styles/global.css';
 import { site } from '../config/site';
 import { PREVIEW } from '../lib/env';
-interface Props { title?: string; description?: string; image?: string; jsonld?: object }
-const { title, description = site.description, image = '/images/logo-square.jpg', jsonld } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; jsonld?: object; ogType?: string }
+const { title, description = site.description, image = '/images/logo-square.jpg', jsonld, ogType = 'website' } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: Oregon housing podcast with Bre Irish and Marty Fulford`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = image.startsWith('http') ? image : new URL(image, site.url).href;
@@ -21,7 +21,7 @@ const cur = (h: string) => (h === '/' ? path === '/' || path === '/index.html' :
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   <link rel="icon" href="/images/logo-mark.png" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content={site.name} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
