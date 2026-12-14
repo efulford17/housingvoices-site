@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { hosts, social, founder, team, founding, buckets } from '../config/site';
 import { PREVIEW } from '../lib/env';
+import BucketsGraphic from '../components/BucketsGraphic.astro';
 import Impact from '../components/Impact.astro';
 ---
 <Base title="About the show" description="Housing Voices is a weekly Oregon housing podcast hosted by Bre Irish and Marty Fulford, produced by Ed Fulford.">
@@ -51,12 +52,11 @@ import Impact from '../components/Impact.astro';
       <div>
         <h2>How the show works</h2>
         <p>Housing Voices grew out of a regional housing subcommittee that interviewed more than 50 community leaders across Oregon. Those conversations showed how connected the pieces are, so the show treats housing as one ecosystem.</p>
-        <p><b>Season 1, “Housing Foundations,”</b> walked through eight housing buckets with 23 guests:</p>
-        <ol class="buckets">{buckets.map((b) => <li>{b}</li>)}</ol>
-        <p><b>Season 2</b> follows the housing bills in Oregon’s 2027 long legislative session, with the people sponsoring them. Each conversation runs in two parts.</p>
+        <p><b>Season 1, “Housing Foundations,”</b> walked through eight housing buckets with 23 guests. Each bucket is its own conversation, and each one touches the others.</p>
+        <p>That first season built the foundation: a broad, high-level look at every bucket. <b>Season 2</b> goes deep, one bucket at a time. The first deep dive is Legislative &amp; Finance, timed to Oregon’s 2027 long legislative session, where we follow the housing bills with the people sponsoring them. Each conversation runs in two parts.</p>
         <p>New episodes post on Tuesdays, followed by short clips through the week.</p>
       </div>
-      <img src="/images/team.jpg?v=20261214" alt="Kat Fulford, Bre Irish, Marty Fulford and Ed Fulford" width="1200" height="675" loading="lazy" />
+      <BucketsGraphic />
     </div>
   </section>
 

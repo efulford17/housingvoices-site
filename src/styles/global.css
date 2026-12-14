@@ -163,3 +163,11 @@ footer .fine{grid-column:1/-1;border-top:1px solid #3d6676;padding-top:16px;font
 .buckets li{counter-increment:b;background:var(--sky-l);border-radius:8px;padding:8px 12px;font-weight:500;font-size:15px}
 .buckets li::before{content:counter(b) ". ";color:var(--red);font-weight:700}
 .rss{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.bucket-graphic{margin:0}
+.bucket-graphic svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;font-family:Poppins,system-ui,sans-serif}
+.bucket-graphic .core{font-size:24px;font-weight:700;fill:var(--navy-d)}
+.bucket-graphic .core-sub{font-size:14px;font-weight:500;fill:var(--red)}
+.bucket-graphic .lbl{font-size:14.5px;font-weight:600;fill:var(--ink)}
+.bucket-graphic .num{font-weight:700;fill:var(--red)}
+.bucket-graphic figcaption{text-align:center;color:var(--muted);font-size:14px;margin-top:8px}
+.bucket-graphic .s2{color:var(--red);font-weight:600}

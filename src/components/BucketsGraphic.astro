@@ -1,0 +1,42 @@
+---
+// Season 1 "Housing Foundations": eight overlapping buckets around one shared core.
+import { buckets } from '../config/site';
+const C = 300, R = 168, r = 108, TR = 212;
+function lines(label: string): string[] {
+  for (const sep of [' & ', ' / ', ' with ']) {
+    const i = label.indexOf(sep);
+    if (i > 0) {
+      const keep = sep.trim();
+      return keep === 'with'
+        ? [label.slice(0, i) + ' with', label.slice(i + sep.length)]
+        : [label.slice(0, i) + ' ' + keep, label.slice(i + sep.length)];
+    }
+  }
+  const w = label.split(' ');
+  return w.length === 2 ? w : [label];
+}
+const items = buckets.map((b, i) => {
+  const a = (-90 + i * 45) * Math.PI / 180;
+  return {
+    b, n: i + 1, ls: lines(b), fill: i % 2 ? 'var(--sky)' : 'var(--navy)',
+    cx: C + R * Math.cos(a), cy: C + R * Math.sin(a),
+    tx: C + TR * Math.cos(a), ty: C + TR * Math.sin(a),
+  };
+});
+---
+<figure class="bucket-graphic">
+  <svg viewBox="0 0 600 600" role="img" aria-label={`Housing Foundations: eight overlapping housing buckets, ${buckets.join(', ')}`}>
+    {items.map((it) => <circle cx={it.cx} cy={it.cy} r={r} fill={it.fill} fill-opacity="0.22" stroke={it.n === 1 ? 'var(--red)' : it.fill} stroke-opacity={it.n === 1 ? 1 : 0.55} stroke-width={it.n === 1 ? 3 : 1.5} />)}
+    <circle cx={C} cy={C} r="92" fill="#fff" stroke="var(--navy)" stroke-width="3" />
+    <text x={C} y={C - 14} text-anchor="middle" class="core">Housing</text>
+    <text x={C} y={C + 12} text-anchor="middle" class="core">Foundations</text>
+    <text x={C} y={C + 36} text-anchor="middle" class="core-sub">Season 1</text>
+    {items.map((it) => (
+      <text x={it.tx} text-anchor="middle" class="lbl">
+        <tspan x={it.tx} y={it.ty - (it.ls.length * 17) / 2 - 2} class="num">{it.n}</tspan>
+        {it.ls.map((l, j) => <tspan x={it.tx} y={it.ty - (it.ls.length * 17) / 2 + 16 + j * 17}>{l}</tspan>)}
+      </text>
+    ))}
+  </svg>
+  <figcaption>Eight buckets, one housing system. Each stands on its own, and every one overlaps the others. <span class="s2">Season 2 starts with a deep dive into bucket 1.</span></figcaption>
+</figure>
