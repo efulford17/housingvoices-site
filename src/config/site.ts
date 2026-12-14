@@ -41,7 +41,7 @@ export const hosts = [
   {
     name: 'Marty Fulford',
     role: 'Co-host',
-    photo: '/images/marty.jpg',
+    photo: '/images/marty.jpg?v=20261214',
     bio: [
       'Marty Fulford co-hosts Housing Voices, where she asks the practical questions: what a policy means for a family trying to buy a first home, a renter facing a rent increase, or a neighbor without a home at all.',
       'She is the principal broker and owner of Fulhouse Realty, LLC, a Corvallis brokerage serving Benton and Linn counties, and has lived and worked in the region for more than 20 years.',
@@ -53,7 +53,7 @@ export const hosts = [
   {
     name: 'Bre Irish',
     role: 'Co-host',
-    photo: '/images/bre.jpg',
+    photo: '/images/bre.jpg?v=20261214',
     bio: [
       'Bre Irish co-hosts Housing Voices, where she digs into the policy behind the headlines: who wrote it, how it is funded, and whether it actually reaches the people it was meant to help.',
       'Bre spent more than eight years with U.S. Senator Ron Wyden. She started as an intern in his Eugene office, served as a staff assistant, worked as a legislative aide on Capitol Hill, and returned to Oregon as a field representative from 2023 to 2025. Along the way she covered education policy through the pandemic and worked directly with constituents and local leaders on how federal programs land on the ground.',
@@ -68,7 +68,7 @@ export const hosts = [
 export const social = {
   name: 'Kat Fulford',
   role: 'Social Media',
-  photo: '/images/kat.jpg',
+  photo: '/images/kat.jpg?v=20261214',
   bio: [
     'Kathryn “Kat” Fulford is a business professional and natural connector with a passion for bringing people together. She has worked in and managed several small businesses, so she knows the dedication, creativity and teamwork it takes to build something meaningful. Today she is general manager of a local coffee house, and she has several years of experience in event coordination, creating experiences that unite people and strengthen communities.',
     'At Housing Voices, Kat leads social media. She brings her creativity, personality and love of storytelling so the conversation keeps going after the microphones turn off. She believes that behind every business, home and community is a story worth sharing.',
