@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { hosts, founder, team, founding, buckets } from '../config/site';
+import { hosts, social, founder, team, founding, buckets } from '../config/site';
 import { PREVIEW } from '../lib/env';
 import Impact from '../components/Impact.astro';
 ---
@@ -34,14 +34,16 @@ import Impact from '../components/Impact.astro';
   </section>
 
   <section class="band alt">
-    <div class="wrap two">
-      <img src={founder.photo} alt={founder.name} width="600" height="752" loading="lazy" style="max-width:360px" />
+    {[social, founder].map((m, i) => (
+    <div class="wrap two" style={i ? 'margin-top:56px' : ''}>
+      <img src={m.photo} alt={m.name} width="600" height="752" loading="lazy" style="max-width:360px;aspect-ratio:600/752;object-fit:cover;object-position:top" />
       <div>
-        <h2>{founder.name}</h2>
-        <div class="role">{founder.role}</div>
-        {founder.bio.map((p) => <p>{p}</p>)}
+        <h2>{m.name}</h2>
+        <div class="role">{m.role}</div>
+        {m.bio.map((p) => <p>{p}</p>)}
       </div>
     </div>
+    ))}
   </section>
 
   <section class="band">

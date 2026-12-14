@@ -64,6 +64,17 @@ export const hosts = [
   },
 ];
 
+// Kat's About block sits after the hosts and before Ed (Ed, Dec 14 2026).
+export const social = {
+  name: 'Kat Fulford',
+  role: 'Social Media',
+  photo: '/images/kat.jpg',
+  bio: [
+    'Kathryn “Kat” Fulford is a business professional and natural connector with a passion for bringing people together. She has worked in and managed several small businesses, so she knows the dedication, creativity and teamwork it takes to build something meaningful. Today she is general manager of a local coffee house, and she has several years of experience in event coordination, creating experiences that unite people and strengthen communities.',
+    'At Housing Voices, Kat leads social media. She brings her creativity, personality and love of storytelling so the conversation keeps going after the microphones turn off. She believes that behind every business, home and community is a story worth sharing.',
+  ],
+};
+
 export const founder = {
   name: 'Ed Fulford',
   role: 'Executive Producer',
