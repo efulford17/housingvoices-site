@@ -8,7 +8,7 @@ const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: Oregon hous
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = image.startsWith('http') ? image : new URL(image, site.url).href;
 const path = Astro.url.pathname;
-const nav = [['/', 'Home'], ['/episodes', 'Episodes'], ['/about', 'About'], ['/listen', 'Listen']];
+const nav = [['/', 'Home'], ['/episodes', 'Episodes'], ['/the-show', 'The Show'], ['/about', 'About'], ['/listen', 'Listen']];
 const cur = (h: string) => (h === '/' ? path === '/' || path === '/index.html' : path.startsWith(h));
 ---
 <!doctype html>

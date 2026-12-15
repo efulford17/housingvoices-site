@@ -1,9 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { hosts, social, founder, music, team, founding, buckets } from '../config/site';
+import { hosts, social, founder, music, team, founding } from '../config/site';
 import { PREVIEW } from '../lib/env';
-import BucketsGraphic from '../components/BucketsGraphic.astro';
-import Impact from '../components/Impact.astro';
 ---
 <Base title="About the show" description="Housing Voices is a weekly Oregon housing podcast hosted by Bre Irish and Marty Fulford, produced by Ed Fulford.">
   <section class="hero">
@@ -12,6 +10,7 @@ import Impact from '../components/Impact.astro';
         <div class="eyebrow">About Housing Voices</div>
         <h1>Honest conversations about housing in Oregon</h1>
         <p class="lede">Housing Voices helps Oregonians first. We pull in the experts, from builders and mayors to shelter directors and legislators, and challenge our community to get informed and take action toward solutions.</p>
+        <div class="btns" style="margin-top:18px"><a class="btn light" href="/the-show">How the show works</a></div>
       </div>
       <img src="/images/studio.jpg" alt="The Housing Voices recording setup with both hosts at the table" width="1200" height="900" style="border-radius:14px" />
     </div>
@@ -51,25 +50,10 @@ import Impact from '../components/Impact.astro';
         <h2>{music.name}</h2>
         <div class="role">{music.role}</div>
         {music.bio.map((p) => <p>{p}</p>)}
-        <p><a href={music.link.url}>{music.link.label}</a></p>
+        <p><a href={music.link.url} target="_blank" rel="noopener">{music.link.label}</a></p>
       </div>
     </div>
   </section>
-
-  <section class="band">
-    <div class="wrap two">
-      <div>
-        <h2>How the show works</h2>
-        <p>Housing Voices grew out of a regional housing subcommittee that interviewed more than 50 community leaders across Oregon. Those conversations showed how connected the pieces are, so the show treats housing as one ecosystem.</p>
-        <p><b>Season 1, “Housing Foundations,”</b> walked through eight housing buckets with 23 guests. Each bucket is its own conversation, and each one touches the others.</p>
-        <p>That first season built the foundation: a broad, high-level look at every bucket. From here, each season takes one bucket and goes deep. <b>Season 2</b> is Legislative &amp; Finance, timed to Oregon’s 2027 long legislative session, where we follow the housing bills with the people sponsoring them. <b>Season 3</b>, planned for late summer or early fall 2027, will dive into another bucket, such as Workforce Housing or Seniors, and each season after that takes the next.</p>
-        <p>New episodes post on Tuesdays, followed by short clips through the week.</p>
-      </div>
-      <BucketsGraphic />
-    </div>
-  </section>
-
-  <Impact heading="Why we do this" />
 
   <section class="band alt">
     <div class="wrap">

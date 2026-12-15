@@ -171,3 +171,8 @@ footer .fine{grid-column:1/-1;border-top:1px solid #3d6676;padding-top:16px;font
 .bucket-graphic .num{font-weight:700;fill:var(--red)}
 .bucket-graphic figcaption{text-align:center;color:var(--muted);font-size:14px;margin-top:8px}
 .bucket-graphic .s2{color:var(--red);font-weight:600}
+.seasons{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
+.seasons li{background:#fff;border-radius:12px;padding:20px 22px;border:1px solid var(--line);border-top:5px solid var(--sky)}
+.seasons li:nth-child(2){border-top-color:var(--red)}
+.seasons h3{margin:.35em 0 .1em;font-size:21px}
+.seasons .when{font-weight:600;color:var(--navy);font-size:15px;margin-bottom:6px}

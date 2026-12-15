@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import BucketsGraphic from '../components/BucketsGraphic.astro';
+import Impact from '../components/Impact.astro';
+
+const seasons = [
+  { n: 'Season 1', t: 'Housing Foundations', when: '2026', status: 'Complete', d: 'A broad, high-level look at all eight buckets with 23 guests, so listeners see how each piece of housing connects to the rest.' },
+  { n: 'Season 2', t: 'Legislative & Finance', when: '2027 legislative session', status: 'Next up', d: 'Timed to Oregon’s 2027 long session. We follow the housing bills with the people sponsoring them.' },
+  { n: 'Season 3', t: 'Another bucket, in depth', when: 'Late summer or early fall 2027', status: 'Planned', d: 'A deep dive into one more bucket, such as Workforce Housing or Seniors. Each season after that takes the next.' },
+];
+---
+<Base title="The show" description="How Housing Voices works: Season 1 covered eight housing buckets as one system, and each season after goes deep on one bucket, starting with Legislative & Finance in 2027.">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">The show</div>
+        <h1>One housing system, one bucket at a time</h1>
+        <p class="lede">Housing Voices grew out of a regional housing subcommittee that interviewed more than 50 community leaders across Oregon. Those conversations showed how connected the pieces are, so the show treats housing as one ecosystem.</p>
+      </div>
+      <img src="/images/hosts.jpg" alt="Bre Irish and Marty Fulford recording Housing Voices" width="1400" height="788" style="border-radius:14px" />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <h2>Season 1: Housing Foundations</h2>
+        <p>The first season walked through eight housing buckets with 23 guests. Each bucket is its own conversation, and each one touches the others.</p>
+        <p>That season built the foundation. From here, each season takes one bucket and goes deep.</p>
+        <p>New episodes post on Tuesdays, followed by short clips through the week.</p>
+        <div class="btns" style="margin-top:18px"><a class="btn primary" href="/episodes">Browse Season 1</a></div>
+      </div>
+      <BucketsGraphic />
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <h2>Season by season</h2>
+      <ol class="seasons">
+        {seasons.map((s) => (
+          <li>
+            <div class="meta">{s.n} · {s.status}</div>
+            <h3>{s.t}</h3>
+            <div class="when">{s.when}</div>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Impact heading="Why we do this" />
+</Base>
