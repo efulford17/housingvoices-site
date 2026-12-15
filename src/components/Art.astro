@@ -5,7 +5,9 @@ interface Props { ep: Episode; big?: boolean; eager?: boolean }
 const { ep, big = false, eager = false } = Astro.props;
 const guest = ep.guests.map((g) => g.name).join(' & ');
 ---
-{PREVIEW || !ep.youtubeId ? (
+{!PREVIEW && !ep.youtubeId && ep.art ? (
+  <div class="art sq"><img src={ep.art} alt={`${ep.code}: ${ep.title}`} width="400" height="400" loading={eager ? 'eager' : 'lazy'} /></div>
+) : PREVIEW || !ep.youtubeId ? (
   <div class:list={['tile', { big }]} role="img" aria-label={`${ep.code} artwork`}>
     <span class="code">{ep.code}</span>
     <span class="g">{guest || ep.title}</span>

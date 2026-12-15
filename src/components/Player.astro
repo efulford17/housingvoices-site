@@ -19,6 +19,9 @@ const bg = poster ?? (PREVIEW ? '' : `https://i.ytimg.com/vi/${ep.youtubeId}/max
       <span class="cap">{ep.code} · {ep.duration}</span>
     </button>
   ))}
+  {!ep.youtubeId && !PREVIEW && ep.art && (
+    <div class="sqart"><img src={ep.art} alt={`${ep.code} episode art`} width="1000" height="1000" /></div>
+  )}
   {!PREVIEW && ep.audio && <audio controls preload="none" src={ep.audio} aria-label={`${ep.code} audio`}></audio>}
   <div class="alt">
     {watch && <a href={watch} target="_blank" rel="noopener">Open on YouTube</a>}
