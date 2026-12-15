@@ -10,7 +10,7 @@ const eps = await getEpisodes();
 const shorts = (await getShorts()).slice(0, 12);
 const latest = eps[0];
 const featured = eps.find((e) => e.id === site.featuredEpisode);
-const recent = eps.filter((e) => e !== latest && e !== featured).slice(0, 6);
+const recent = eps.filter((e) => e !== featured).slice(0, 6); // latest is also the hero player, but Ed wants it listed here too
 const seen = new Map<string, string>();
 for (const e of [...eps].reverse()) for (const g of e.guests) if (!seen.has(g.name)) seen.set(g.name, e.id);
 const guests = [...seen].map(([name, id]) => ({ name, id, org: eps.find((e) => e.id === id)?.guests.find((g) => g.name === name)?.org }));
