@@ -128,13 +128,20 @@ export function getEpisodes(): Promise<Episode[]> {
 
 async function build(): Promise<Episode[]> {
   const raw = OFFLINE ? loadFixture() : await loadCastos();
+  // Full episodes on YouTube are titled "... | HV## P#"; pick new ones up from the channel feed so a new
+  // upload shows its thumbnail without editing youtube-map.json (the map still covers older videos).
+  const fromFeed: Record<string, string> = {};
+  for (const v of await loadYouTubeFeed()) {
+    const c = parseCode(v.title);
+    if (c && !fromFeed[c.id]) fromFeed[c.id] = v.id;
+  }
   const episodes: Episode[] = [];
   for (const r of raw) {
     const c = parseCode(r.title);
     if (!c) { console.warn(`[episodes] skipped, no HV## suffix: ${r.title}`); continue; }
     const x = { ...(extras[c.base] ?? {}), ...(extras[c.id] ?? {}) };
-    const youtubeId = (youtubeMap as Record<string, string>)[c.id] ?? x.youtubeId ?? '';
-    if (!youtubeId) console.warn(`[episodes] no YouTube match for ${c.code}`);
+    const youtubeId = (youtubeMap as Record<string, string>)[c.id] ?? x.youtubeId ?? fromFeed[c.id] ?? '';
+    if (!youtubeId) console.warn(`[episodes] no YouTube match for ${c.code}; using the Castos square art`);
     let transcript = '';
     if (x.localTranscript) transcript = fs.readFileSync(path.join(ROOT, 'src/data/transcripts', x.localTranscript), 'utf8');
     else if (!OFFLINE && r.vtt) {
@@ -161,21 +168,34 @@ async function build(): Promise<Episode[]> {
   return episodes;
 }
 
+interface FeedVideo { id: string; date: string; title: string }
+let ytCache: Promise<FeedVideo[]> | null = null;
+// YouTube channel RSS (latest ~15 uploads). Optional: an empty list just means no new matches.
+function loadYouTubeFeed(): Promise<FeedVideo[]> {
+  return (ytCache ??= (async () => {
+    if (OFFLINE) return [];
+    try {
+      const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${site.feeds.youtubeChannelId}`);
+      if (!res.ok) throw new Error(`YouTube feed ${res.status}`);
+      const doc = new XMLParser().parse(await res.text());
+      return [].concat(doc?.feed?.entry ?? [])
+        .map((e: any) => ({ id: String(e['yt:videoId']), date: String(e.published).slice(0, 10), title: String(e.title) }));
+    } catch {
+      console.warn('[youtube] channel feed unavailable');
+      return [];
+    }
+  })());
+}
+
 export async function getShorts(): Promise<Short[]> {
-  if (OFFLINE) return JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/fixtures/youtube-shorts.json'), 'utf8'));
-  try {
-    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${site.feeds.youtubeChannelId}`);
-    if (!res.ok) throw new Error(`YouTube feed ${res.status}`);
-    const doc = new XMLParser().parse(await res.text());
-    const list = [].concat(doc?.feed?.entry ?? [])
-      .map((e: any) => ({ id: e['yt:videoId'], date: String(e.published).slice(0, 10), title: String(e.title) }))
-      .filter((s) => !/\|\s*HV/i.test(s.title));
-    if (!list.length) throw new Error('no shorts in feed');
-    return list;
-  } catch (e) {
+  const fallback = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/fixtures/youtube-shorts.json'), 'utf8'));
+  if (OFFLINE) return fallback();
+  const list = (await loadYouTubeFeed()).filter((s) => !/\|\s*HV/i.test(s.title));
+  if (!list.length) {
     console.warn('[shorts] YouTube feed unavailable; using the saved shorts list.');
-    return JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/fixtures/youtube-shorts.json'), 'utf8'));
+    return fallback();
   }
+  return list;
 }
 
 export function formatDate(d: string) {

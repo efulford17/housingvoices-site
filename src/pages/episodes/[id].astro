@@ -33,7 +33,7 @@ const featured = e.id === site.featuredEpisode;
 const pageUrl = `${site.url}/episodes/${e.id}`;
 const guests = e.guests.map((g) => g.name).join(' & ');
 const desc = e.metaDescription || metaDescription(e.summary.join(' '));
-const thumb = e.youtubeId ? `https://i.ytimg.com/vi/${e.youtubeId}/maxresdefault.jpg` : undefined;
+const thumb = e.youtubeId ? `https://i.ytimg.com/vi/${e.youtubeId}/maxresdefault.jpg` : e.art || undefined;
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'PodcastEpisode', name: e.title, episodeNumber: e.number ?? undefined,
   datePublished: e.date, url: pageUrl, description: desc,
