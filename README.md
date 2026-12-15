@@ -23,5 +23,5 @@ Preview build used for the private review link:
 - Bre bio: council run, 2008 story, current job title (left out)
 - Marty bio: Vina Moses board seat, Turkey reference (left out)
 - Jamie McLeod-Skinner bio is a draft from the show notes
-- Public contact email; 8 Season 1 bucket names; Adrian & Karen photo
+- Public contact email; 8 Season 1 bucket names
 - GitHub repo, Cloudflare Pages project, DNS cutover (not started; needs Ed's go-ahead)

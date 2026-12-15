@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { hosts, social, founder, team, founding, buckets } from '../config/site';
+import { hosts, social, founder, music, team, founding, buckets } from '../config/site';
 import { PREVIEW } from '../lib/env';
 import BucketsGraphic from '../components/BucketsGraphic.astro';
 import Impact from '../components/Impact.astro';
@@ -45,6 +45,15 @@ import Impact from '../components/Impact.astro';
       </div>
     </div>
     ))}
+    <div class="wrap two" style="margin-top:56px">
+      <img src={music.photo} alt={music.photoAlt} width="1388" height="828" loading="lazy" />
+      <div>
+        <h2>{music.name}</h2>
+        <div class="role">{music.role}</div>
+        {music.bio.map((p) => <p>{p}</p>)}
+        <p><a href={music.link.url}>{music.link.label}</a></p>
+      </div>
+    </div>
   </section>
 
   <section class="band">

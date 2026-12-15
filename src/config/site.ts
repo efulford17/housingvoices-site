@@ -85,6 +85,20 @@ export const founder = {
   ],
 };
 
+// Show music block sits after Ed on the About page (Ed, Dec 14 2026).
+export const music = {
+  name: 'Karen DeWolfe and Adrian Kriz',
+  role: 'Show Music',
+  photo: '/images/brutal-bridges.jpg',
+  photoAlt: 'The Brutal Bridges Band playing on stage, May 2026',
+  bio: [
+    'Karen DeWolfe and Adrian “AJ” Kriz are the musicians behind the Housing Voices theme. Both play in the Brutal Bridges Band, a Corvallis group of singer-songwriters who mix indie folk, rockabilly and alt-country with a little funk.',
+    'Adrian sings and plays guitar. Karen sings and plays guitar and trumpet. You can catch the band at venues around the Willamette Valley.',
+    'They are also regulars at the SAGE Concert Series, the Corvallis Environmental Center’s summer concerts at Starker Arts Park, which raise money for the center’s work in the community.',
+  ],
+  link: { label: 'Hear the Brutal Bridges Band on Bandcamp', url: 'https://thebbb-thelonelyroses-ajkriz.bandcamp.com' },
+};
+
 // Team & credits tiles, in display order (Ed, Dec 13 2026).
 export const team = [
   { name: 'Marty Fulford', role: 'Co-host' },
